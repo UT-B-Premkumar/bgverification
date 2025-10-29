@@ -3,17 +3,19 @@ import { getAllCases, createCase, updateCase, deleteCase } from "@/controllers/d
 import { connectDB } from "@/lib/mongodb";
 
 
-export const PUT = async (req: NextRequest, { params }: { params: { id: string } }) => {
+export const PUT = async (
+  req: NextRequest,
+  context: { params: Promise<{ id: string }> } // 👈 params is now a Promise
+) => {
   try {
-    console.log("sf");
-    
+    const { id } = await context.params; // 👈 must await the Promise
+    console.log("📝 Updating Case ID:", id);
+
     await connectDB();
     const data = await req.json();
-
-    console.log("📝 Updating Case ID:", params.id);
     console.log("🧩 Data:", data);
 
-    const updated = await updateCase(req, params.id, data);
+    const updated = await updateCase(req, id, data);
     return NextResponse.json(updated, { status: 200 });
   } catch (error: any) {
     console.error("❌ Update Error:", error.message);
