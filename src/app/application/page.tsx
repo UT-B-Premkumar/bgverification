@@ -164,7 +164,7 @@ export default function NewCaseForm() {
             <button
               className="bg-gray-500 rounded px-2 py-2 cursor-pointer"
               onClick={() =>
-                window.open("https://www.digilocker.gov.in/", "_blank")
+                window.open("https://www.digilocker.gov.in/")
               }
             >
               DigiLocker
